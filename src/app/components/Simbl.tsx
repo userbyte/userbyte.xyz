@@ -1,18 +1,39 @@
-import styles from "@/app/style/modules/components/Simbl.module.css";
+"use client";
+import { useEffect, useState } from "react";
 import { getPosts } from "../library/simblclient";
 import { Post } from "../library/models/simbl";
 import { prettifyUnixTime } from "../library/shared";
+import styles from "@/app/style/modules/components/Simbl.module.css";
 
-var latestSimblPost: Post | null = null;
+var latestSimblPost_ssr: Post | null = null;
 const simblPostsResult = await getPosts();
 
 // check if the posts response was successful, and if there were any posts returned
 if (simblPostsResult.status === "SUCCESS" && simblPostsResult.posts) {
   if (simblPostsResult.posts.length > 1)
-    latestSimblPost = simblPostsResult.posts[simblPostsResult.posts.length - 1];
+    latestSimblPost_ssr = simblPostsResult.posts.toSorted(
+      (a, b) => a.timestamp - b.timestamp
+    )[simblPostsResult.posts.length - 1];
 }
 
 export default function Simbl() {
+  const [latestSimblPost, setLatestSimblPost] = useState<Post | null>(
+    latestSimblPost_ssr
+  );
+  useEffect(() => {
+    getPosts().then((resp) => {
+      // check if the posts response was successful, and if there were any posts returned
+      if (resp.status === "SUCCESS" && resp.posts) {
+        if (resp.posts.length > 1)
+          setLatestSimblPost(
+            resp.posts.toSorted((a, b) => a.timestamp - b.timestamp)[
+              resp.posts.length - 1
+            ]
+          );
+      }
+    });
+  }, []);
+
   return (
     <>
       {latestSimblPost ? (
