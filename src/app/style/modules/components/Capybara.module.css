@@ -1,0 +1,14 @@
+.main {
+  position: fixed;
+  /* position: absolute; */
+  width: 100vw;
+  bottom: 0;
+  display: flex;
+}
+
+.main img {
+  position: relative;
+  width: 4em;
+  height: 4em;
+  image-rendering: pixelated;
+}
