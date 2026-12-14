@@ -37,6 +37,11 @@ const badgeList: Array<{ link: string; desc: string; imgURL: string }> = [
     imgURL: "/img/88x31/glocean.png",
   },
   {
+    link: "https://eternalbliss.dev/",
+    desc: "eternalbliss.dev",
+    imgURL: "/img/88x31/eternalbliss.png",
+  },
+  {
     link: "https://www.youtube.com/watch?v=FtutLA63Cp8",
     desc: "of course someone put bad apple in an 88x31",
     imgURL: "/img/88x31/bad_apple.webp",
