@@ -2,7 +2,7 @@ import styles from "@/app/style/modules/components/Badges.module.css";
 
 const badgeList: Array<{ link: string; desc: string; imgURL: string }> = [
   {
-    link: "https://userbyte.xyz/",
+    link: "/88x31/",
     desc: "userbyte.xyz",
     imgURL: "/img/88x31/userbyte.webp",
   },
