@@ -1,0 +1,70 @@
+.main {
+  display: flex;
+  gap: 2rem;
+  font-size: 1.2em;
+  padding-top: 2em;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.main div[class="container"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  font-size: 1.2em;
+  text-align: left;
+  padding: 2em;
+  width: 100%;
+  border: 1px solid var(--layer-1-border);
+  background-color: var(--layer-1);
+}
+
+.main code {
+  display: inline-flex;
+  width: fit-content;
+  color: #bababa;
+  align-items: center;
+  gap: 0.2em;
+  font-size: 0.8em;
+  font-family: var(--font-source-code-pro);
+  background-color: var(--layer-2);
+  border: 1px solid var(--layer-2-border);
+  padding: 0.15em;
+}
+
+.main code:hover {
+  cursor: pointer;
+  color: white;
+  border-color: #808080;
+}
+
+.main svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.main span {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  gap: 0.5em;
+}
+
+/* responsive shit */
+@media only screen and (max-width: 760px) {
+  .main {
+    font-size: 1em;
+  }
+}
+
+/* responsive shit */
+@media only screen and (max-width: 760px) {
+  .main div[class="container"] {
+    display: flex;
+    flex-direction: column;
+  }
+}
